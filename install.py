@@ -96,8 +96,12 @@ def install(vibe_home: Path, python_exe: str) -> int:
         return 0
 
     backup = _backup(config)
-    separator = "" if not text or text.endswith("\n") else "\n"
-    config.write_text(f"{text}{separator}\n{block}\n", encoding="utf-8")
+    if text.strip():
+        prefix = text if text.endswith("\n") else text + "\n"
+        prefix += "\n"
+    else:
+        prefix = ""
+    config.write_text(f"{prefix}{block}\n", encoding="utf-8")
     if backup is not None:
         print(f"Backed up {config.name} to {backup.name}")
     print(f"Added the dsml-guard entry to {config}")
